@@ -1,0 +1,58 @@
+name: Build profile
+
+# Rebuilds README.md and assets/ whenever profile.yml (or the build code) changes,
+# once a day so star counts stay fresh, and on demand from the Actions tab.
+on:
+  push:
+    branches: [main]
+    paths:
+      - profile.yml
+      - templates/**
+      - scripts/**
+      - .github/workflows/build-profile.yml
+  schedule:
+    - cron: "17 3 * * *"   # 06:17 Istanbul time
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: build-profile
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: main          # always build from the latest main, not the triggering commit
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: scripts/requirements.txt
+
+      - run: pip install -r scripts/requirements.txt
+
+      - name: Build README and images
+        run: python scripts/build.py
+        env:
+          # The built-in token is enough for public data. STATS_TOKEN is optional:
+          # a personal access token saved as a repository secret, if you ever need one.
+          GITHUB_TOKEN: ${{ secrets.STATS_TOKEN || github.token }}
+          PROFILE_LOGIN: ${{ github.repository_owner }}
+
+      - name: Commit changes
+        run: |
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add README.md assets data
+          if git diff --cached --quiet; then
+            echo "Nothing changed."
+          else
+            git commit -m "chore: rebuild profile"
+            git push
+          fi

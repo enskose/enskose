@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="410" height="150" viewBox="0 0 410 150" role="img" aria-label="codex-claude-handoff — Hands a coding task between Codex CLI and Claude Code when one runs out of tokens — hooks, a journal and a STATE.md note, zero dependencies."><title>codex-claude-handoff — Hands a coding task between Codex CLI and Claude Code when one runs out of tokens — hooks, a journal and a STATE.md note, zero dependencies.</title><style>
+.sans{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif}
+.mono{font-family:ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'Liberation Mono',monospace}
+.cap{letter-spacing:.12em;text-transform:uppercase}
+.flow{stroke-dasharray:3 7;animation:flow 1.1s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-10}}
+.pkt{stroke-dasharray:0 100;stroke-linecap:round;opacity:0;animation:pkt 3.2s ease-in-out infinite}
+@keyframes pkt{0%{stroke-dashoffset:0;opacity:0}8%{opacity:1}85%{opacity:1}100%{stroke-dashoffset:-100;opacity:0}}
+.halo{transform-box:fill-box;transform-origin:center;animation:halo 2.6s ease-out infinite}
+@keyframes halo{0%{opacity:.6;transform:scale(1)}100%{opacity:0;transform:scale(1.12,1.4)}}
+.rise{animation:rise .8s ease-out both}
+@keyframes rise{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.blink{animation:blink 2.2s ease-in-out infinite}
+@keyframes blink{50%{opacity:.2}}
+.grow{transform-box:fill-box;transform-origin:bottom;animation:grow .7s ease-out both}
+@keyframes grow{from{transform:scaleY(0)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}.pkt{display:none}}
+</style><rect x=".5" y=".5" width="409" height="149" rx="14" fill="#0B1121" stroke="#1F2B45"/><circle cx="31" cy="35" r="5" fill="none" stroke="#38BDF8" stroke-width="2"/><text x="44" y="40" class="mono" font-size="15" fill="#E6EDF7" font-weight="700">codex-claude-handoff</text><rect x="339.34" y="24" width="48.66" height="20" rx="10" fill="none" stroke="#1F2B45"/><text x="363.67" y="38" class="mono cap" font-size="10.5" fill="#9AA8C1" text-anchor="middle">tool</text><text x="22" y="70" class="sans" font-size="13" fill="#9AA8C1">Hands a coding task between Codex CLI and Claude</text><text x="22" y="89" class="sans" font-size="13" fill="#9AA8C1">Code when one runs out of tokens — hooks, a journal and</text><text x="22" y="108" class="sans" font-size="13" fill="#9AA8C1">a STATE.md note, zero dependencies.</text><circle cx="27" cy="126" r="5" fill="#f1e05a"/><text x="38" y="130" class="sans" font-size="12" fill="#61708C">JavaScript</text></svg>

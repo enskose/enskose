@@ -1,0 +1,109 @@
+# ─────────────────────────────────────────────────────────────────────────────
+#  profile.yml — the only file you need to edit.
+#
+#  Change any text below, commit, and the "Build profile" GitHub Action
+#  regenerates README.md and every image in assets/ within a minute.
+#  Text can use **bold**, `code` and [links](https://…) where it ends up in
+#  the README (now, experience, quote). Text that goes into an image
+#  (header, stack, project blurbs) is plain text.
+# ─────────────────────────────────────────────────────────────────────────────
+
+login: enskose                    # your GitHub username
+name: Enes Köse
+role: Jr. Data Platform Specialist @ Kariyer.net
+tagline: Bridging data engineering, metadata management and AI operations.
+
+# ── Header image (assets/header.svg) ─────────────────────────────────────────
+header:
+  status: still learning          # top-right, next to the blinking dot
+  # Left column of the lineage graph: up to 3 nodes.
+  sources:
+    - { name: SQL Server,    meta: on-prem · SSIS }
+    - { name: Azure Synapse, meta: pipelines · ELT }
+    - { name: Data Factory,  meta: orchestration }
+  # Middle node.
+  hub: { name: DataHub, meta: metadata graph }
+  # Rows inside the dataset card on the right: up to 3.
+  fields:
+    - { key: focus,    value: metadata · lineage · LLM ops }
+    - { key: stack,    value: SQL · Synapse · Python }
+    - { key: learning, value: RAG · LLM tooling }
+
+# ── Buttons under the header ─────────────────────────────────────────────────
+links:
+  - { label: LinkedIn, url: "https://linkedin.com/in/eneskse/" }
+  - { label: Email,    url: "mailto:enskosel@gmail.com" }
+
+# ── "Now" section ────────────────────────────────────────────────────────────
+now:
+  - title: Metadata & governance
+    text: running **DataHub** ingestion and CLI-driven governance ops (URN-based updates, recursive cleanup).
+  - title: Lineage engineering
+    text: parsing Synapse `dataflow.json` files with Python to map **column-level lineage**.
+  - title: LLM ops (Text-to-SQL)
+    text: prompt engineering and failure analysis to cut hallucinations in an in-house AI product.
+  - title: Internal data apps
+    text: building AI-assisted web apps that make company data easier to find and read.
+
+# ── Stack map (assets/stack.svg) ─────────────────────────────────────────────
+# One row per layer. Rows wrap automatically when they get long.
+stack:
+  - layer: ingest & orchestrate
+    tools: [Azure Data Factory, Synapse Pipelines, SSIS]
+  - layer: store & compute
+    tools: [SQL Server, Azure Synapse Analytics]
+  - layer: transform
+    tools: [T-SQL, Python, Pandas]
+  - layer: govern
+    tools: [DataHub, Column-level lineage]
+  - layer: analyze & AI
+    tools: [Power BI, DAX, Text-to-SQL, RAG]
+
+# ── Featured work (one card each in assets/projects/) ────────────────────────
+# repo:  repository name under your account (stars + language come from GitHub)
+# blurb: short description shown on the card (2–3 lines max)
+# tag:   small label in the corner
+projects:
+  - repo: codex-claude-handoff
+    tag: tool
+    blurb: Hands a coding task between Codex CLI and Claude Code when one runs out of tokens — hooks, a journal and a STATE.md note, zero dependencies.
+  - repo: satis_dashboard_Power-BI
+    tag: analysis
+    language: Power BI            # shown when GitHub reports no language
+    blurb: Sales & profitability analysis in Power BI. The data model and DAX surfaced a 1.02B TRY net loss hidden behind a top-selling brand.
+  - repo: boot.dev-RAG-path
+    tag: learning
+    blurb: Working through Boot.dev's retrieval-augmented generation track in Python, one step at a time.
+  - repo: SQLWorks
+    tag: practice
+    blurb: SQL Server and PostgreSQL drills — joins, subqueries, CASE, functions and stored procedures.
+
+# ── Activity card (assets/activity.svg) ──────────────────────────────────────
+# Off for now: with mostly private/company work, public numbers undersell you.
+# Set enabled: true once public activity grows. Turning on "Private contributions"
+# in your GitHub profile settings also lets private work count here.
+activity:
+  enabled: false
+  top_languages: 5
+  exclude_languages: []           # e.g. [Jupyter Notebook, HTML]
+
+# ── Collapsible experience section ───────────────────────────────────────────
+experience:
+  - title: Jr. Data Platform Specialist
+    company: Kariyer.net
+    period: 2025 – present
+    summary: Metadata governance, AI/LLM optimisation and cloud data processes.
+    bullets:
+      - Run enterprise metadata lifecycle management on **DataHub** — ingestion, URN-based updates and recursive cleanup via CLI.
+      - Build and operate ETL/ELT on **SSIS** (on-prem) and **Azure Synapse** pipelines.
+      - Built Python tools that extract **column-level lineage** from Synapse dataflow metadata.
+      - Improve LLM output quality through systematic prompt engineering and failure analysis.
+      - Bridge AI teams and data platform operations day to day.
+
+quote: I'm a debugger at heart — whether it's an LLM hallucination or a broken pipeline, I dig until I find the root cause.
+
+# ── Colours (optional) ───────────────────────────────────────────────────────
+# Any key you set here overrides the default palette in scripts/build.py.
+theme: {}
+#  accent: "#38BDF8"
+#  hub: "#A78BFA"
